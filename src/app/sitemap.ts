@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://aryansaini.dev";
+  const base = "https://amiaryan.netlify.app";
   return [
     { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
     { url: `${base}/Aryan_Saini_Resume`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },

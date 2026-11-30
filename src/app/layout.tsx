@@ -22,7 +22,7 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const siteUrl = "https://aryansaini.dev";
+const siteUrl = "https://amiaryan.netlify.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
