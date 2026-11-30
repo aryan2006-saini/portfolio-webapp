@@ -103,11 +103,15 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
-        {/* Apply a saved light theme before first paint, so there is no dark flash. */}
+        {/* Runs before first paint and before React hydrates:
+            1. applies a saved light theme, so there is no dark flash;
+            2. removes HTML comments the host inserts into <head> (Netlify adds one),
+               which React would otherwise report as a hydration mismatch. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.replace('dark','light')}}catch(e){}",
+              "try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.replace('dark','light')}}catch(e){}" +
+              "try{Array.prototype.slice.call(document.head.childNodes).forEach(function(n){if(n.nodeType===8)n.remove()})}catch(e){}",
           }}
         />
         <script
