@@ -105,13 +105,20 @@ export default function RootLayout({
       <head>
         {/* Runs before first paint and before React hydrates:
             1. applies a saved light theme, so there is no dark flash;
-            2. removes HTML comments the host inserts into <head> (Netlify adds one),
-               which React would otherwise report as a hydration mismatch. */}
+            2. strips markup the host injects into the page (Netlify adds an HTML comment
+               to <head> and its HUD script after </html>). React did not render those
+               nodes, so leaving them makes it report a hydration mismatch. Nodes already
+               parsed are removed now; later ones as the parser adds them, until the
+               document has loaded. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
               "try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.replace('dark','light')}}catch(e){}" +
-              "try{Array.prototype.slice.call(document.head.childNodes).forEach(function(n){if(n.nodeType===8)n.remove()})}catch(e){}",
+              "try{var isHost=function(n){return(n.nodeType===8&&n.parentNode===document.head)||(n.nodeName==='SCRIPT'&&/\\/\\.netlify\\/scripts\\//.test(n.getAttribute('src')||''))};" +
+              "Array.prototype.slice.call(document.head.childNodes).forEach(function(n){if(isHost(n))n.remove()});" +
+              "var o=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(isHost(n))n.remove()})})});" +
+              "o.observe(document.documentElement,{childList:true,subtree:true});" +
+              "document.addEventListener('DOMContentLoaded',function(){o.disconnect()})}catch(e){}",
           }}
         />
         <script
