@@ -1,0 +1,18 @@
+{
+  "name": "Aryan Saini — Portfolio",
+  "short_name": "Aryan Saini",
+  "description": "Backend Engineer & AI/ML Explorer — Portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030014",
+  "theme_color": "#a855f7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
